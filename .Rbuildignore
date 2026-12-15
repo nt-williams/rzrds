@@ -1,0 +1,8 @@
+^\.git$
+^\.gitignore$
+^\.github$
+^\.build$
+^.*\.Rcheck$
+^.*\.tar\.gz$
+^src/rust/target$
+^benchmarks$

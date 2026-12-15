@@ -1,0 +1,2 @@
+useDynLib(rzrds, .registration = TRUE, .fixes = "C_")
+export(read_zip_rds)

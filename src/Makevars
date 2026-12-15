@@ -1,0 +1,12 @@
+CARGO = cargo
+override PKG_LIBS = -Lrust/target/release -lrzrds -lpthread -ldl -lm
+
+all: $(SHLIB)
+
+$(SHLIB): rust/target/release/librzrds.a
+
+rust/target/release/librzrds.a: rust/Cargo.toml rust/Cargo.lock rust/src/lib.rs
+	cd rust && $(CARGO) build --release --locked --target-dir target
+
+clean:
+	rm -rf $(SHLIB) $(OBJECTS) rust/target

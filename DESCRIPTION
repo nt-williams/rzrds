@@ -1,0 +1,18 @@
+Package: rzrds
+Title: Read RDS Objects from ZIP Archives Using Rust
+Version: 0.1.0
+Authors@R: person("Nicholas", "Williams", email = "ntwilliams.personal@gmail.com", role = c("aut", "cre"))
+Description: Reads gzip-compressed or uncompressed serialized R objects from
+    ZIP archives. A Rust backend reads and decompresses archive members in
+    parallel, while R's native deserializer reconstructs objects on the main
+    thread. Files are read in memory without extraction to disk.
+License: MIT + file LICENSE
+URL: https://github.com/nt-williams/rzrds
+BugReports: https://github.com/nt-williams/rzrds/issues
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports: progressr
+Suggests: testthat (>= 3.0.0), zip, purrr
+SystemRequirements: Cargo, rustc (>= 1.89), GNU make
+Config/testthat/edition: 3
+NeedsCompilation: yes

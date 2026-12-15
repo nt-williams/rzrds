@@ -1,0 +1,13 @@
+CARGO = cargo
+RUST_TARGET = x86_64-pc-windows-gnu
+override PKG_LIBS = -Lrust/target/$(RUST_TARGET)/release -lrzrds -lws2_32 -luserenv -lbcrypt -lntdll -ladvapi32 -ldbghelp
+
+all: $(SHLIB)
+
+$(SHLIB): rust/target/$(RUST_TARGET)/release/librzrds.a
+
+rust/target/$(RUST_TARGET)/release/librzrds.a: rust/Cargo.toml rust/Cargo.lock rust/src/lib.rs
+	cd rust && $(CARGO) build --release --locked --target $(RUST_TARGET) --target-dir target
+
+clean:
+	rm -rf $(SHLIB) $(OBJECTS) rust/target
