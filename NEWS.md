@@ -4,3 +4,5 @@
   native R deserialization.
 * Preserves archive order and progressr integration, skips directory entries,
   and handles empty archives and errors without leaving open readers.
+* Names the archive argument `zip` to reflect the supported format, and credits
+  the original `read_zip_rds()` gist in the README.

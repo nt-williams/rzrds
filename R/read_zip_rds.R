@@ -4,8 +4,7 @@
 #' deserializer reconstructs the objects on the main R thread, preserving RDS
 #' classes, attributes, and serialization behavior.
 #'
-#' @param tar A single path to a ZIP archive (despite the argument name, this is
-#'   not a tar archive). Retained for compatibility with the original function.
+#' @param zip A single path to a ZIP archive containing RDS objects.
 #' @param threads Number of decompression workers. `NULL` uses the available
 #'   parallelism, capped at eight workers. Use `1L` to minimize working memory.
 #' @param progress Whether to signal progress through \pkg{progressr}. Use
@@ -30,11 +29,11 @@
 #' @examples
 #' # Given a ZIP archive containing files written by saveRDS():
 #' # objects <- read_zip_rds("results.zip")
-#' # objects <- read_zip_rds(tar = "results.zip", threads = 4L, progress = FALSE)
+#' # objects <- read_zip_rds(zip = "results.zip", threads = 4L, progress = FALSE)
 #' @export
-read_zip_rds <- function(tar, threads = NULL, progress = TRUE) {
-  if (!is.character(tar) || length(tar) != 1L || is.na(tar) || !nzchar(tar)) {
-    stop("`tar` must be a single non-empty path to a ZIP archive.", call. = FALSE)
+read_zip_rds <- function(zip, threads = NULL, progress = TRUE) {
+  if (!is.character(zip) || length(zip) != 1L || is.na(zip) || !nzchar(zip)) {
+    stop("`zip` must be a single non-empty path to a ZIP archive.", call. = FALSE)
   }
   if (!is.null(threads) &&
       (!is.numeric(threads) || is.complex(threads) || length(threads) != 1L || is.na(threads) ||
@@ -45,9 +44,9 @@ read_zip_rds <- function(tar, threads = NULL, progress = TRUE) {
   if (!is.logical(progress) || length(progress) != 1L || is.na(progress)) {
     stop("`progress` must be TRUE or FALSE.", call. = FALSE)
   }
-  tar <- normalizePath(path.expand(tar), winslash = "/", mustWork = TRUE)
-  if (dir.exists(tar)) stop("`tar` must be a file, not a directory.", call. = FALSE)
-  reader <- .Call(C_rzrds_open, enc2utf8(tar),
+  zip <- normalizePath(path.expand(zip), winslash = "/", mustWork = TRUE)
+  if (dir.exists(zip)) stop("`zip` must be a file, not a directory.", call. = FALSE)
+  reader <- .Call(C_rzrds_open, enc2utf8(zip),
                   if (is.null(threads)) 0L else as.integer(threads))
   on.exit(.Call(C_rzrds_close, reader), add = TRUE)
   n <- attr(reader, "count", exact = TRUE)

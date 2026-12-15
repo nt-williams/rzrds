@@ -1,9 +1,9 @@
 \name{read_zip_rds}
 \alias{read_zip_rds}
 \title{Read serialized R objects from a ZIP archive}
-\usage{read_zip_rds(tar, threads = NULL, progress = TRUE)}
+\usage{read_zip_rds(zip, threads = NULL, progress = TRUE)}
 \arguments{
-\item{tar}{A single path to a ZIP archive, not a tar archive. The name is retained for compatibility.}
+\item{zip}{A single path to a ZIP archive containing RDS objects.}
 \item{threads}{Number of decompression workers. \code{NULL} uses available parallelism capped at eight. Use \code{1L} to minimize working memory.}
 \item{progress}{Whether to signal progress through \pkg{progressr}. Use \code{progressr::with_progress()} to display it in scripts.}
 }
@@ -19,5 +19,5 @@ Duplicate member names, inner bzip2/xz compression, encrypted ZIP entries, and Z
 \examples{
 # Given a ZIP archive containing files written by saveRDS():
 # objects <- read_zip_rds("results.zip")
-# objects <- read_zip_rds(tar = "results.zip", threads = 4L, progress = FALSE)
+# objects <- read_zip_rds(zip = "results.zip", threads = 4L, progress = FALSE)
 }

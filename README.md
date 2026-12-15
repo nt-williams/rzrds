@@ -1,21 +1,27 @@
 # rzrds
 
-Read every RDS object in a ZIP archive with one function:
+`rzrds` is a faster, packaged version of
+[Nicholas Williams's original `read_zip_rds()` gist](https://gist.github.com/nt-williams/3afb56f503c7f98077722baf9c7eb644).
+That gist is the inspiration and starting point for this package: read each
+RDS object from a ZIP archive and return a list.
+
+The package keeps that simple purpose, using Rust to read and decompress archive
+members in parallel while R reconstructs the objects.
 
 ```r
 objects <- rzrds::read_zip_rds("results.zip")
-objects <- rzrds::read_zip_rds(tar = "results.zip", threads = 4L, progress = FALSE)
+objects <- rzrds::read_zip_rds(zip = "results.zip", threads = 4L, progress = FALSE)
 
 progressr::with_progress({
   objects <- rzrds::read_zip_rds("results.zip")
 })
 ```
 
-The result is an **unnamed list in ZIP entry order**, matching the original
+The result is an **unnamed list in ZIP entry order**, matching the gist's
 `purrr::map()` implementation. Directory entries are skipped, empty archives
 return `list()`, and `NULL` objects retain their list positions. Every file entry
-must contain RDS data; files are not selected by extension. The argument `tar`
-keeps the original API, but refers to a **ZIP**, not a tar archive.
+must contain RDS data; files are not selected by extension. The `zip` argument
+replaces the gist's `tar` argument to make the expected archive format explicit.
 
 ## Install from source
 
@@ -76,7 +82,7 @@ workers gave the following results. Values are median elapsed seconds from
 five runs per reader, in randomized order, after warm-up and equality checks.
 These are synthetic, warm-cache workloads, not guarantees for other archives.
 
-| Workload | Original R | Rust, 1 worker | Rust, default | Default speedup |
+| Workload | Original gist | Rust, 1 worker | Rust, default | Default speedup |
 | --- | ---: | ---: | ---: | ---: |
 | 200 gzip RDS files, 500 rows each (1.48 MiB ZIP) | 0.102 | 0.009 | 0.007 | 14.6x |
 | 16 gzip RDS files, 250,000 rows each (54.57 MiB ZIP) | 0.253 | 0.319 | 0.106 | 2.4x |
@@ -84,7 +90,7 @@ These are synthetic, warm-cache workloads, not guarantees for other archives.
 
 The one-worker configuration was slower on the large workloads; it is useful
 when memory is the priority. Run `Rscript benchmarks/read_zip_rds.R` to reproduce
-the comparison, including the original function exactly as supplied.
+the comparison against an unchanged copy of the linked gist.
 
 ## Validation
 
@@ -106,6 +112,6 @@ R CMD check --no-manual rzrds_0.1.0.tar.gz
 Rscript benchmarks/read_zip_rds.R
 ```
 
-The benchmark verifies equality against the original reader before timing it,
+The benchmark verifies equality against the original gist before timing it,
 and compares one worker with the default worker count. Install `purrr` and
 `zip` to run it. R allocation measurements do not include Rust-owned buffers.

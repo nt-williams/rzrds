@@ -16,7 +16,7 @@ test_that("objects, attributes, NULLs, and order survive across batches", {
     for (version in c(2L, 3L)) {
       path <- make_archive(objects, compress = compress, version = version)
       for (workers in list(1L, 2L, 4L, NULL, 100L)) {
-        actual <- read_zip_rds(path, threads = workers, progress = FALSE)
+        actual <- read_zip_rds(zip = path, threads = workers, progress = FALSE)
         expect_identical(actual, objects)
         expect_identical(actual, reference_reader(path))
       }
@@ -83,7 +83,7 @@ test_that("directory entries and empty archives are handled", {
 
 test_that("invalid arguments and invalid archives fail clearly", {
   for (path in list(NULL, character(), NA_character_, "", 1, c("a", "b"))) {
-    expect_error(read_zip_rds(path), "`tar`")
+    expect_error(read_zip_rds(path), "`zip`")
   }
   for (threads in list(0, -1, 1.5, NA, Inf, "2", c(1, 2), 2^32, numeric(), 1+1i)) {
     expect_error(read_zip_rds("unused", threads = threads), "threads")
