@@ -6,3 +6,5 @@
   and handles empty archives and errors without leaving open readers.
 * Names the archive argument `zip` to reflect the supported format, and credits
   the original `read_zip_rds()` gist in the README.
+* Links the Windows Synchronization library required by Rust threading, fixing
+  package installation with current Rust and Rtools.

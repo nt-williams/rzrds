@@ -1,6 +1,7 @@
 CARGO = cargo
 RUST_TARGET = x86_64-pc-windows-gnu
-override PKG_LIBS = -Lrust/target/$(RUST_TARGET)/release -lrzrds -lws2_32 -luserenv -lbcrypt -lntdll -ladvapi32 -ldbghelp
+# Rust uses WaitOnAddress and WakeByAddress*, provided by Synchronization.
+override PKG_LIBS = -Lrust/target/$(RUST_TARGET)/release -lrzrds -lws2_32 -luserenv -lbcrypt -lntdll -ladvapi32 -ldbghelp -lsynchronization
 
 all: $(SHLIB)
 
