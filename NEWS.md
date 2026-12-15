@@ -8,3 +8,5 @@
   the original `read_zip_rds()` gist in the README.
 * Links the Windows Synchronization library required by Rust threading, fixing
   package installation with current Rust and Rtools.
+* Finds Cargo in standard Rust installation directories when it is missing
+  from the R session's PATH, and supports an explicit `CARGO` override.

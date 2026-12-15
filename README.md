@@ -26,8 +26,9 @@ replaces the gist's `tar` argument to make the expected archive format explicit.
 ## Install from source
 
 Install R (>= 4.0), the platform's R compilation tools, and Rust (>= 1.89) from
-<https://rustup.rs>. Ensure `cargo` is on PATH in the session running R; restart
-your terminal or RStudio after installing Rust. Then, from this directory:
+<https://rustup.rs>. The build looks for Cargo on PATH, then in `CARGO_HOME`,
+`~/.cargo`, and Windows' `USERPROFILE` directory. You can also set the `CARGO`
+environment variable to the full path of its executable. Then, from this directory:
 
 ```r
 install.packages("progressr")
@@ -99,8 +100,8 @@ strict Clippy lint checks. `R CMD check --no-manual` completes with no errors
 and one compiled-code warning for an `abort` symbol linked from Rust's standard
 runtime. Ordinary backend panics are caught before crossing the C boundary;
 Rust runtime abort paths remain linked. This warning is not suppressed, and CI
-reports warnings while failing on errors. Linux and Windows CI jobs are provided
-but have not been run locally.
+reports warnings while failing on errors. The CI matrix includes Linux, Windows,
+and Intel macOS; local checks use Apple Silicon.
 
 ## Development
 

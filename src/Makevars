@@ -1,4 +1,4 @@
-CARGO = cargo
+CARGO ?= $(shell sh ./find-cargo.sh)
 override PKG_LIBS = -Lrust/target/release -lrzrds -lpthread -ldl -lm
 
 all: $(SHLIB)
@@ -6,7 +6,8 @@ all: $(SHLIB)
 $(SHLIB): rust/target/release/librzrds.a
 
 rust/target/release/librzrds.a: rust/Cargo.toml rust/Cargo.lock rust/src/lib.rs
-	cd rust && $(CARGO) build --release --locked --target-dir target
+	@test -n "$(CARGO)" || { echo "Cargo not found: install Rust from https://rustup.rs or set CARGO to its executable path." >&2; exit 1; }
+	cd rust && "$(CARGO)" build --release --locked --target-dir target
 
 clean:
 	rm -rf $(SHLIB) $(OBJECTS) rust/target
